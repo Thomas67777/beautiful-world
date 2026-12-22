@@ -557,7 +557,7 @@ body.edit .fab{bottom:88px}
   </div>
 </dialog>
 
-<script type="application/json" id="data">{"updated":"","items":[{"id":"ex1","cat":"perfumes","name":"Crystal","desc":"MY WAY Eau de Parfum، 50 ml","price":"185 ج.م","img":""}],"txt":{},"faq":[{"q":"بتوصلوا لكل المحافظات؟","a":""},{"q":"الدفع إزاي؟","a":""},{"q":"الشحن بكام وياخد قد إيه؟","a":""},{"q":"المنتجات أصلية؟","a":""},{"q":"ينفع أستبدل أو أرجّع؟","a":""},{"q":"أعرف المقاس أو الريحة المناسبة؟","a":""}]}</script>
+<script type="application/json" id="data">{"updated":"","items":[],"txt":{},"faq":[{"q":"بتوصلوا لكل المحافظات؟","a":""},{"q":"الدفع إزاي؟","a":""},{"q":"الشحن بكام وياخد قد إيه؟","a":""},{"q":"المنتجات أصلية؟","a":""},{"q":"ينفع أستبدل أو أرجّع؟","a":""},{"q":"أعرف المقاس أو الريحة المناسبة؟","a":""}]}</script>
 <script>
 (function(){
   const $=(s,c)=>(c||document).querySelector(s), $$=(s,c)=>(c||document).querySelectorAll(s);
@@ -624,19 +624,32 @@ body.edit .fab{bottom:88px}
     $$('[data-rv]').forEach(el=>{if(!el.classList.contains('in')){if(ioR) ioR.observe(el); else el.classList.add('in')}});
   }
 
-  /* faq: questions always, answers only when the owner writes them */
+  /* faq: a question shows only when the owner has written its answer */
   function renderFaq(){
-    const answered=FAQ.some(f=>f.a&&f.a.trim());
-    $('#faqList').innerHTML=FAQ.map((f,i)=>'<div class="q"><b data-fq="'+i+'">'+esc(f.q)+'</b>'+
+    const answered=FAQ.filter(f=>f.a&&f.a.trim());
+    const list=EDIT?FAQ:answered;
+    $('#faqList').innerHTML=list.map(f=>{const i=FAQ.indexOf(f);
+      return '<div class="q"><b data-fq="'+i+'">'+esc(f.q)+'</b>'+
       (f.a&&f.a.trim()?'<span data-fa="'+i+'">'+esc(f.a)+'</span>'
-        :(EDIT?'<span data-fa="'+i+'" class="etxt-empty">اكتب الإجابة هنا</span>':''))+'</div>').join('');
-    $('#faqNote').innerHTML=answered?'أي حاجة تانية، <a href="'+WA+'" target="_blank" rel="noopener">اسأليني على واتساب</a>.'
-      :'الأسئلة دي إجاباتها عند صاحب المتجر، <a href="'+WA+'" target="_blank" rel="noopener">اسأليني على واتساب</a> وأنا أجاوبك على طول.';
+        :(EDIT?'<span data-fa="'+i+'" class="etxt-empty">اكتب الإجابة هنا</span>':''))+'</div>';}).join('');
+    $('#faqNote').innerHTML=answered.length?'أي حاجة تانية، <a href="'+WA+'" target="_blank" rel="noopener">اسأليني على واتساب</a>.'
+      :'أي حاجة قبل ما تطلبي، <a href="'+WA+'" target="_blank" rel="noopener">اسأليني على واتساب</a> وأنا أجاوبك على طول.';
     if(EDIT){
       $$('#faqList [data-fq]').forEach(el=>{el.setAttribute('contenteditable','true'); el.setAttribute('data-t','fq'+el.dataset.fq)});
       $$('#faqList [data-fa]').forEach(el=>{el.setAttribute('contenteditable','true'); el.setAttribute('data-t','fa'+el.dataset.fa)});
     }
   }
+
+  /* the empty-answer placeholder is real text: select it on focus so the first keystroke replaces it */
+  document.addEventListener('focusin',e=>{
+    const el=e.target.closest&&e.target.closest('[contenteditable="true"].etxt-empty'); if(!el) return;
+    const r=document.createRange(); r.selectNodeContents(el);
+    const sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  },true);
+  document.addEventListener('input',e=>{
+    const el=e.target.closest&&e.target.closest('[contenteditable="true"].etxt-empty');
+    if(el&&el.textContent.trim()) el.classList.remove('etxt-empty');
+  },true);
 
   document.addEventListener('click',e=>{
     const c=e.target.closest('[data-c]'); if(c){cat=c.dataset.c; idx=0; render(); return}
