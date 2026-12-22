@@ -132,6 +132,9 @@ h1{font-size:clamp(38px,6.4vw,76px); line-height:1.08; letter-spacing:-.03em; fo
   background:linear-gradient(170deg,#cdbca4,#8f7c66); aspect-ratio:1/1; display:grid; place-items:center}
 @media(min-width:900px){.stage{aspect-ratio:1.12/1}}
 .stage img{width:100%; height:100%; object-fit:cover; display:block; animation:fade .45s ease both}
+.stage::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .5s ease;
+  background:radial-gradient(46% 46% at var(--lx,50%) var(--ly,35%), rgba(255,255,255,.28), rgba(255,255,255,0) 70%)}
+.stage:hover::after,.stage:focus-within::after{opacity:1}
 @keyframes fade{from{opacity:0}}
 .empty{position:absolute; inset:10px; border:1px dashed rgba(255,255,255,.6); border-radius:10px;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
@@ -860,6 +863,22 @@ body.edit .fab{bottom:88px}
 /* عالمك الجميل — the scene.
    TypeScript, compiled to one plain script. No framework, no library.
    One WebGL fragment shader paints the light; one rAF loop moves the depth layers. */
+/** A critically-ish damped spring: the motion in the references is physical, not eased. */
+class Spring {
+    constructor(k = 170, d = 22) {
+        this.k = k;
+        this.d = d;
+        this.value = 0;
+        this.velocity = 0;
+        this.target = 0;
+    }
+    step(dt) {
+        const a = -this.k * (this.value - this.target) - this.d * this.velocity;
+        this.velocity += a * dt;
+        this.value += this.velocity * dt;
+        return this.value;
+    }
+}
 const VERT = `
 attribute vec2 aPos;
 void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }
@@ -974,6 +993,23 @@ function startScene() {
     window.addEventListener('resize', size, { passive: true });
     const target = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0 };
+    const sx = new Spring(150, 20);
+    const sy = new Spring(150, 20);
+    const shelfY = new Spring(120, 20);
+    const shelfS = new Spring(120, 20);
+    shelfY.value = 14;
+    shelfS.value = 0.985;
+    /* light on the product surface follows the pointer, as in the references */
+    const stage = document.getElementById('stage');
+    if (stage) {
+        window.addEventListener('pointermove', (e) => {
+            const r = stage.getBoundingClientRect();
+            const lx = ((e.clientX - r.left) / r.width) * 100;
+            const ly = ((e.clientY - r.top) / r.height) * 100;
+            stage.style.setProperty('--lx', Math.max(-20, Math.min(120, lx)).toFixed(1) + '%');
+            stage.style.setProperty('--ly', Math.max(-20, Math.min(120, ly)).toFixed(1) + '%');
+        }, { passive: true });
+    }
     window.addEventListener('pointermove', (e) => {
         target.x = (e.clientX / window.innerWidth - 0.5) * 2;
         target.y = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -981,9 +1017,14 @@ function startScene() {
     let raf = 0;
     let running = true;
     const start = performance.now();
+    let prev = performance.now();
     const paint = (now) => {
-        pointer.x += (target.x - pointer.x) * 0.05;
-        pointer.y += (target.y - pointer.y) * 0.05;
+        const dt = Math.min(0.033, Math.max(0.001, (now - prev) / 1000));
+        prev = now;
+        sx.target = target.x;
+        sy.target = target.y;
+        pointer.x = sx.step(dt);
+        pointer.y = sy.step(dt);
         if (gl && program) {
             gl.uniform1f(uni.uTime, (now - start) / 1000);
             gl.uniform2f(uni.uPointer, pointer.x, pointer.y);
@@ -1005,7 +1046,9 @@ function startScene() {
             const r = shelf.getBoundingClientRect();
             if (r.top < window.innerHeight && r.bottom > 0) {
                 const p = Math.min(1, Math.max(0, 1 - r.top / window.innerHeight));
-                shelf.style.transform = 'translate3d(0,' + ((1 - p) * 14).toFixed(1) + 'px,0) scale(' + (0.985 + p * 0.015).toFixed(3) + ')';
+                shelfY.target = (1 - p) * 14;
+                shelfS.target = 0.985 + p * 0.015;
+                shelf.style.transform = 'translate3d(0,' + shelfY.step(dt).toFixed(1) + 'px,0) scale(' + shelfS.step(dt).toFixed(3) + ')';
             }
         }
         if (running)
