@@ -16,7 +16,7 @@
   --panel:#f2ede5; --panel2:#e9e1d5;
   --sand:#bda98f; --sand2:#8a7660; --taupe:#7b6955;
   --ink:#14100c; --muted:#6f6355; --soft:#8a7d6d;
-  --olive:#6d7351; --olive2:#8a9166;
+  --olive:#1a120c; --olive2:#f2ede5;
   --line:rgba(20,16,12,.13);
   --r:26px;
   --sh:0 42px 90px rgba(8,5,2,.55), 0 8px 22px rgba(8,5,2,.35);
@@ -47,7 +47,7 @@ body{background:var(--field2); color:var(--panel);
 .light{position:fixed; inset:0; z-index:1; pointer-events:none; mix-blend-mode:soft-light; opacity:.5;
   background:radial-gradient(560px 560px at var(--mx,80%) var(--my,-10%), rgba(255,246,232,.8), rgba(255,255,255,0) 62%)}
 .prog{position:fixed; inset-inline:0; top:0; height:2px; z-index:60; transform:scaleX(0); transform-origin:right;
-  background:var(--olive2)}
+  background:rgba(242,237,229,.7)}
 
 .wrap{max-width:1240px; margin:0 auto; padding:clamp(14px,3vw,34px) clamp(12px,3vw,30px) 56px}
 
@@ -91,7 +91,7 @@ body{background:var(--field2); color:var(--panel);
   transition:.4s cubic-bezier(.3,1.3,.4,1); box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .tile b{font:600 12.5px Alexandria,sans-serif; color:#fff}
 .tile span{font:600 9.5px Alexandria,sans-serif; color:rgba(255,255,255,.7); letter-spacing:.16em}
-.tile.on{box-shadow:inset 0 0 0 2px var(--olive), inset 0 1px 0 rgba(255,255,255,.4); transform:translateY(-2px)}
+.tile.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.9), inset 0 1px 0 rgba(255,255,255,.4); transform:translateY(-2px)}
 .arrow{position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%;
   border:1px solid rgba(20,16,12,.08); background:#fbf8f3; color:var(--ink); font-size:15px; line-height:1;
   cursor:pointer; box-shadow:0 4px 14px rgba(20,16,12,.16); transition:.25s; z-index:3; display:grid; place-items:center}
@@ -112,9 +112,9 @@ h1{font-size:clamp(38px,6.4vw,76px); line-height:1.08; letter-spacing:-.03em; fo
 .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:clamp(18px,3vw,34px)}
 .chip{border:1px solid rgba(20,16,12,.16); background:transparent; color:#4a4238;
   font:600 11.5px Alexandria,sans-serif; padding:7px 12px; border-radius:99px; cursor:pointer; transition:.3s}
-.chip:hover{border-color:var(--olive); color:var(--olive)}
+.chip:hover{border-color:rgba(20,16,12,.5); color:var(--ink)}
 .chip:active{transform:scale(.97)}
-.ribbon{margin-top:16px; font:600 10px Alexandria,sans-serif; letter-spacing:.2em; color:var(--olive); text-transform:uppercase}
+.ribbon{margin-top:16px; font:600 10px Alexandria,sans-serif; letter-spacing:.2em; color:rgba(20,16,12,.5); text-transform:uppercase}
 
 /* product area */
 .pcol{min-width:0}
@@ -126,8 +126,8 @@ h1{font-size:clamp(38px,6.4vw,76px); line-height:1.08; letter-spacing:-.03em; fo
   color:#fff; font:600 10.5px Alexandria,sans-serif; cursor:pointer; transition:.35s cubic-bezier(.3,1.3,.5,1);
   display:grid; place-items:center; position:relative}
 .num.on{background:#fff; color:var(--ink); border-color:#fff}
-.num.has::after{content:""; position:absolute; bottom:3px; width:4px; height:4px; border-radius:50%; background:var(--olive2)}
-.num.on.has::after{background:var(--olive)}
+.num.has::after{content:""; position:absolute; bottom:3px; width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.85)}
+.num.on.has::after{background:rgba(20,16,12,.55)}
 .stage{position:relative; border-radius:14px; overflow:hidden;
   background:linear-gradient(170deg,#cdbca4,#8f7c66); aspect-ratio:1/1; display:grid; place-items:center}
 @media(min-width:900px){.stage{aspect-ratio:1.12/1}}
@@ -205,9 +205,9 @@ dialog.own::backdrop{background:rgba(12,8,4,.66); backdrop-filter:blur(6px)}
 .flow .card:last-child::after{bottom:clamp(24px,3.6vw,42px)}
 .flow .card::before{content:attr(data-n); position:absolute; inset-inline-end:-13px; top:clamp(18px,2.8vw,32px);
   width:26px; height:26px; border-radius:50%; display:grid; place-items:center; z-index:2;
-  background:var(--olive); color:#fff; font:600 10px Alexandria,sans-serif;
+  background:var(--ink); color:var(--panel); font:600 10px Alexandria,sans-serif;
   box-shadow:0 0 0 4px var(--panel)}
-.card{--accent:var(--olive)}
+.card{--accent:rgba(20,16,12,.45)}
 .card h2::after{content:""; display:block; width:40px; height:2px; border-radius:2px; background:var(--accent);
   margin-top:10px; transition:background 1.2s ease}
 .eyebrow2{font:600 9.5px Alexandria,sans-serif; letter-spacing:.24em; text-transform:uppercase;
@@ -232,7 +232,7 @@ dialog.own::backdrop{background:rgba(12,8,4,.66); backdrop-filter:blur(6px)}
 .step{background:#fbf8f3; border:1px solid rgba(20,16,12,.07); border-radius:14px; padding:14px}
 .step b{display:flex; align-items:center; gap:9px; font:600 13px Alexandria,sans-serif}
 .step b i{font-style:normal; width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
-  background:var(--olive); color:#fff; font-size:10.5px}
+  background:var(--ink); color:var(--panel); font-size:10.5px}
 .step p{font-size:12px; color:var(--muted); margin-top:7px; line-height:1.7}
 .faq{display:grid; gap:8px; margin-top:16px}
 @media(min-width:760px){.faq{grid-template-columns:1fr 1fr}}
@@ -240,7 +240,7 @@ dialog.own::backdrop{background:rgba(12,8,4,.66); backdrop-filter:blur(6px)}
 .q b{font:600 12.5px Alexandria,sans-serif; display:block}
 .q span{font-size:12px; color:var(--muted); display:block; margin-top:4px; line-height:1.7}
 .faqnote{margin-top:12px; font-size:12px; color:var(--soft)}
-.faqnote a{color:var(--olive); font-weight:600}
+.faqnote a{color:var(--ink); font-weight:700; text-decoration:underline; text-underline-offset:3px}
 .may{display:grid; gap:14px; align-items:center}
 @media(min-width:760px){.may{grid-template-columns:1.3fr .7fr}}
 .maybox{background:#2a1e15; color:#f2ede5; border-radius:16px; padding:18px}
@@ -253,7 +253,7 @@ dialog.own::backdrop{background:rgba(12,8,4,.66); backdrop-filter:blur(6px)}
 @media(min-width:560px){.cbtns{flex-direction:row; justify-content:center}}
 .cbtn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 20px; border-radius:99px;
   font:600 12.5px Alexandria,sans-serif; text-decoration:none}
-.cbtn.dark{background:var(--ink); color:#fff}
+.cbtn.dark{background:var(--ink); color:var(--panel)}
 .cbtn.lite{background:#fbf8f3; color:var(--ink); border:1px solid rgba(20,16,12,.12)}
 .cbtn .tel{font:700 14px Alexandria,sans-serif; direction:ltr; unicode-bidi:isolate}
 .lbl{font:600 10px Alexandria,sans-serif; color:var(--soft); letter-spacing:.16em; margin-bottom:6px}
@@ -269,11 +269,11 @@ footer{max-width:1240px; margin:0 auto; padding:24px 20px 38px; display:flex; al
 
 /* owner mode: a state he can see */
 .ownbar{position:fixed; inset-inline:0; top:0; z-index:80; display:flex; align-items:center; justify-content:center; gap:8px;
-  padding:10px 14px; background:var(--olive); color:#fff; font:600 11.5px Alexandria,sans-serif;
+  padding:10px 14px; background:var(--ink); color:var(--panel); font:600 11.5px Alexandria,sans-serif;
   box-shadow:0 8px 22px rgba(0,0,0,.35)}
 body.edit .wrap{padding-top:54px}
-body.edit [data-t]{outline:1px dashed rgba(109,115,81,.7); outline-offset:3px; border-radius:5px}
-body.edit [data-t]:focus{outline:2px solid var(--olive); background:#fff}
+body.edit [data-t]{outline:1px dashed rgba(242,237,229,.75); outline-offset:3px; border-radius:5px}
+body.edit [data-t]:focus{outline:2px solid var(--panel); background:rgba(255,255,255,.12)}
 .ownset{position:fixed; inset-inline:10px; bottom:76px; z-index:71; background:var(--panel); color:var(--ink);
   border-radius:14px; padding:14px; box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .ownset b{font:600 12px Alexandria,sans-serif; display:block; margin-bottom:8px}
@@ -351,17 +351,97 @@ body.edit .fab{bottom:88px}
   *{animation:none!important; transition:none!important}
   [data-rv]{opacity:1!important; transform:none!important}
 }
+
+/* ================= the world: depth, mass, motion ================= */
+.dust{position:fixed; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; opacity:.85}
+.glow{position:fixed; z-index:-1; border-radius:50%; pointer-events:none; filter:blur(90px); will-change:transform;
+  animation:float 18s ease-in-out infinite alternate}
+.g2{animation-duration:24s; animation-delay:-6s}
+.g3{animation-duration:30s; animation-delay:-12s}
+@keyframes float{to{transform:translate3d(3%,-4%,0) scale(1.06)}}
+.g1{width:52vw; height:52vw; left:-8vw; top:-10vw; background:radial-gradient(circle,rgba(163,116,66,.55),rgba(163,116,66,0) 68%)}
+.g2{width:44vw; height:44vw; right:-10vw; top:18vh; background:radial-gradient(circle,rgba(109,115,81,.42),rgba(109,115,81,0) 70%)}
+.g3{width:60vw; height:60vw; left:12vw; bottom:-24vw; background:radial-gradient(circle,rgba(189,169,143,.28),rgba(189,169,143,0) 70%)}
+
+/* the entrance: mass, centred, symmetrical */
+.entry{position:relative; min-height:100svh; display:grid; place-items:center; text-align:center;
+  padding:clamp(26px,5vh,54px) 18px clamp(56px,8vh,86px); overflow:hidden}
+.entry-inner{position:relative; z-index:2; max-width:min(1000px,94vw); will-change:transform}
+.entry-logo{width:clamp(48px,5.4vw,62px); height:clamp(48px,5.4vw,62px); border-radius:18px; object-fit:cover;
+  display:block; margin:0 auto 14px; box-shadow:0 26px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(242,237,229,.18)}
+.entry .eyebrow{color:rgba(242,237,229,.5); margin-bottom:14px; text-align:center}
+.entry h1{color:var(--panel); font-size:clamp(46px,8.8vw,116px); line-height:.94; letter-spacing:-.04em;
+  font-weight:800; text-shadow:0 30px 70px rgba(0,0,0,.45)}
+.entry .sub{margin:18px auto 0; max-width:42ch; color:rgba(242,237,229,.72); font-size:clamp(14px,1.6vw,17px); line-height:1.85}
+.entry .line2{margin:12px auto 0; color:rgba(242,237,229,.45); font-size:clamp(12px,1.2vw,13.5px)}
+.entry .chips{justify-content:center; margin:18px auto 0; padding:0; max-width:720px}
+.entry .chip{border-color:rgba(242,237,229,.28); color:rgba(242,237,229,.85)}
+.entry .chip:hover{border-color:rgba(242,237,229,.8); color:#fff}
+.entry .ribbon{margin:14px auto 0; color:rgba(189,169,143,.75); text-align:center}
+.cue{position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:2; display:grid; gap:8px;
+  justify-items:center; color:rgba(242,237,229,.4); font:600 9.5px Alexandria,sans-serif; letter-spacing:.22em}
+.cue i{display:block; width:1px; height:34px; background:linear-gradient(180deg,rgba(242,237,229,.5),transparent);
+  animation:cue 2.6s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4); opacity:.4}50%{transform:scaleY(1); opacity:1}}
+
+/* the shelf: the shop as a physical object */
+.shelf{position:relative; will-change:transform; transform-style:preserve-3d}
+.shelf::before{content:""; position:absolute; inset:auto 6% -26px 6%; height:56px; border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,0) 70%); filter:blur(10px); z-index:-1}
+.shop-body{display:grid; gap:16px}
+@media(min-width:900px){.shop-body{grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr); align-items:center; gap:clamp(18px,2.6vw,34px)}}
+.shop-body .info{background:#fbf8f3; border:1px solid rgba(20,16,12,.08); border-radius:18px;
+  padding:clamp(16px,2vw,26px); box-shadow:0 22px 50px rgba(20,16,12,.10)}
+.shop-body .info .name{font-size:clamp(22px,2.6vw,34px); letter-spacing:-.02em}
+.shop-body .info .price{font-size:clamp(18px,2vw,26px)}
+.shop-body .info .desc{font-size:clamp(12.5px,1.2vw,14px); line-height:1.8}
+.shop-body .info .buy{margin-top:18px; padding:16px 22px; font-size:13.5px}
+.shelf .stage{box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 30px 60px rgba(0,0,0,.28)}
+
+/* sections: heavier, symmetrical, one after another */
+.flow .card{padding-top:clamp(34px,5vw,64px); padding-bottom:clamp(34px,5vw,64px)}
+.flow .card h2{font-size:clamp(26px,3.6vw,44px); letter-spacing:-.03em; line-height:1.1}
+.flow .card .lead{font-size:clamp(13px,1.3vw,15px); max-width:56ch}
+.flow .eyebrow2{color:rgba(20,16,12,.42)}
+.ticker{border-radius:0; border-inline:0; padding:14px 0; background:transparent}
+.ticker div{font-size:12px; letter-spacing:.24em; color:rgba(242,237,229,.55)}
+.ticker.thin div{font-size:10.5px}
+[data-depth]{will-change:transform}
+[data-rv]{transition:opacity .9s cubic-bezier(.2,1,.3,1) var(--d,0ms), transform 1s cubic-bezier(.2,1,.3,1) var(--d,0ms)}
+@media(max-width:899px){
+  .entry{padding-top:64px}
+  .entry .chips{flex-wrap:wrap; overflow:visible; justify-content:center; gap:6px}
+  .entry h1{font-size:clamp(44px,14vw,68px)}
+  .entry .sub{margin-top:20px; font-size:13.5px}
+  .shop-body{gap:10px}
+  .shelf .stage{aspect-ratio:1.15/1}
+  .glow{filter:blur(60px)}
+}
+@media(prefers-reduced-motion:reduce){.cue i{animation:none}}
 </style>
 </head>
 <body>
 <div class="prog" id="prog"></div>
-<div class="backdrop" aria-hidden="true"><span class="aurora"></span><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
-<div class="tint" aria-hidden="true"></div>
+<canvas class="dust" id="dust" aria-hidden="true"></canvas>
+<div class="backdrop" aria-hidden="true"></div>
 <div class="ownbar" id="ownbar" hidden>وضع المالك · كل حاجة على الصفحة بتتعدل من هنا · التعديلات بتتحفظ لوحدها</div>
 <div class="light" aria-hidden="true"></div>
 
 <div class="wrap">
-  <section class="panel" id="shop">
+  <section class="entry" id="entry">
+    <div class="entry-inner">
+      <img class="entry-logo" data-logo alt="عالمك الجميل">
+      <p class="eyebrow">Your beautiful world</p>
+      <h1>عالمك<br>الجميل</h1>
+      <p class="sub">أنا عالمك الجميل: برفانات، مكياج، ملابس، واكسسوارات، وكتالوج ماي واي. كل اللي نفسك فيه في مكان واحد.</p>
+      <p class="line2">مش صفحة منتجات. أنا مكان بتحبي ترجعي له.</p>
+      <div class="chips" id="chips"></div>
+      <div class="ribbon">جمال · أناقة · توفير</div>
+    </div>
+    <div class="cue" aria-hidden="true"><span>انزلي جوه العالم</span><i></i></div>
+  </section>
+
+  <section class="panel shelf" id="shop">
     <div class="top">
       <div class="navwrap">
         <a class="brand" href="#shop"><img data-logo alt="عالمك الجميل"><b>عالمك الجميل</b></a>
@@ -374,28 +454,18 @@ body.edit .fab{bottom:88px}
       </a>
     </div>
 
-    <div class="cols">
-      <div class="copy" id="copy">
-        <div class="strip">
-          <button class="arrow" id="prev" type="button" aria-label="اللي قبل">‹</button>
-          <div class="tiles" id="tiles"></div>
-          <button class="arrow" id="next" type="button" aria-label="اللي بعد">›</button>
-        </div>
-        <p class="eyebrow">Welcome to your beautiful world</p>
-        <h1>عالمك<br>الجميل</h1>
-        <p class="sub">جمالك واناقتك في مكان واحد</p>
-        <p class="line2">متعة التسوق ... معنا أجمل</p>
-        <div class="chips" id="chips"></div>
-        <div class="ribbon">جمال · أناقة · توفير</div>
-      </div>
+    <div class="strip">
+      <button class="arrow" id="prev" type="button" aria-label="اللي قبل">‹</button>
+      <div class="tiles" id="tiles"></div>
+      <button class="arrow" id="next" type="button" aria-label="اللي بعد">›</button>
+    </div>
 
-      <div class="pcol">
-        <div class="product" id="product">
-          <div class="nums" id="nums"></div>
-          <div class="stage" id="stage"></div>
-        </div>
-        <div class="info" id="info"></div>
+    <div class="shop-body">
+      <div class="product" id="product" data-depth="4">
+        <div class="nums" id="nums"></div>
+        <div class="stage" id="stage"></div>
       </div>
+      <div class="info" id="info"></div>
     </div>
   </section>
 
@@ -407,7 +477,7 @@ body.edit .fab{bottom:88px}
     <div class="may">
       <div>
         <h2>كتالوج ماي واي</h2>
-        <p class="lead">قسم كامل من كتالوج ماي واي: العطور والمكياج والعناية. بنزل الكتالوج الجديد كل شهر، واسأليني عن كتالوج الشهر الحالي.</p>
+        <p class="lead">أنا كتالوج ماي واي: بيتجدد كل شهر، وفيه العطور والمكياج والعناية. اسأليني عن كتالوج الشهر وأنا أبعتهولك.</p>
       </div>
       <div class="maybox">
         <b>كتالوج الشهر</b>
@@ -421,7 +491,7 @@ body.edit .fab{bottom:88px}
   <section class="card" id="how" data-n="02" data-rv>
     <p class="eyebrow2">How to order</p>
     <h2>بتطلبي إزاي</h2>
-    <p class="lead">تلات خطوات، من غير تسجيل ولا حساب.</p>
+    <p class="lead">أنا بطلب في تلات خطوات، من غير تسجيل ولا حساب.</p>
     <div class="steps">
       <div class="step"><b><i>1</i> اختاري المنتج</b><p>دوسي على الأرقام جنب الصورة تشوفي المنتجات، وكل منتج مكتوب تحته اسمه وسعره.</p></div>
       <div class="step"><b><i>2</i> دوسي «اشتري على واتساب»</b><p>الرسالة بتوصلك على واتساب جاهزة فيها اسم المنتج وسعره، مش محتاجة تكتبي حاجة.</p></div>
@@ -439,8 +509,8 @@ body.edit .fab{bottom:88px}
   <div class="ticker thin onlight"><div class="t2"></div></div>
   <section class="card contact" id="contact" data-n="04" data-rv>
     <p class="eyebrow2">Talk to us</p>
-    <h2>متعة التسوق ... معنا أجمل</h2>
-    <p class="lead">كل اللي نفسك فيه في مكان واحد</p>
+    <h2>أنا على واتساب</h2>
+    <p class="lead">كل اللي نفسك فيه في مكان واحد. ابعتيني وأنا أرد عليك.</p>
     <div class="cbtns">
       <a class="cbtn dark" href="https://whatsapp.com/channel/0029VbEiAma30LKJqHsJ9U1b" target="_blank" rel="noopener">قناة الواتساب</a>
       <a class="cbtn lite" href="https://wa.me/201132073234" target="_blank" rel="noopener"><span class="tel">01132073234</span></a>
@@ -784,6 +854,182 @@ body.edit .fab{bottom:88px}
   })();
   if(location.hash==='#owner'){own.showModal(); setTimeout(()=>$('#ownP1').focus(),80)}
 })();
+</script>
+<script>
+"use strict";
+/* عالمك الجميل — the scene.
+   TypeScript, compiled to one plain script. No framework, no library.
+   One WebGL fragment shader paints the light; one rAF loop moves the depth layers. */
+const VERT = `
+attribute vec2 aPos;
+void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+const FRAG = `
+precision mediump float;
+uniform vec2  uRes;
+uniform float uTime;
+uniform vec2  uPointer;
+uniform float uScroll;
+
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+float light(vec2 uv, vec2 c, float r){
+  float d = length(uv - c);
+  return smoothstep(r, 0.0, d);
+}
+
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec2 p  = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+
+  vec3 deep   = vec3(0.078, 0.055, 0.039);   // espresso
+  vec3 cream  = vec3(0.949, 0.929, 0.898);   // cream
+
+  float t = uTime * 0.06;
+  vec2 c1 = vec2(-0.55 + sin(t) * 0.10,  0.35 + cos(t * 1.3) * 0.08) + uPointer * 0.06;
+  vec2 c2 = vec2( 0.62 + cos(t * 0.8) * 0.12, -0.30 + sin(t) * 0.10) + uPointer * 0.10;
+  vec2 c3 = vec2( 0.05, -0.85 + sin(t * 0.5) * 0.05);
+
+  float l1 = light(p, c1, 0.95);
+  float l2 = light(p, c2, 0.80);
+  float l3 = light(p, c3, 1.30);
+
+  vec3 col = deep;
+  col += cream * l1 * 0.16;
+  col += cream * l2 * 0.10;
+  col += cream * l3 * 0.05;
+
+  float top = smoothstep(1.0, -0.4, p.y);
+  col *= mix(0.72, 1.06, top);
+  col *= 1.0 - 0.28 * smoothstep(0.55, 1.25, length(p));
+
+  float grain = (hash(gl_FragCoord.xy + uScroll * 3.0) - 0.5) * 0.018;
+  col += grain;
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+function compile(gl, type, src) {
+    const sh = gl.createShader(type);
+    if (!sh)
+        return null;
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+}
+function startScene() {
+    const canvas = document.getElementById('dust');
+    const entry = document.getElementById('entry');
+    const inner = entry ? entry.querySelector('.entry-inner') : null;
+    const shelf = document.getElementById('shop');
+    const layers = Array.from(document.querySelectorAll('[data-depth]'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let gl = null;
+    let uni = {};
+    let program = null;
+    if (canvas) {
+        gl = (canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'low-power' })
+            || canvas.getContext('experimental-webgl'));
+        if (gl) {
+            const vs = compile(gl, gl.VERTEX_SHADER, VERT);
+            const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
+            program = gl.createProgram();
+            if (vs && fs && program) {
+                gl.attachShader(program, vs);
+                gl.attachShader(program, fs);
+                gl.linkProgram(program);
+                gl.useProgram(program);
+                const buf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+                const loc = gl.getAttribLocation(program, 'aPos');
+                gl.enableVertexAttribArray(loc);
+                gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+                uni = {
+                    uRes: gl.getUniformLocation(program, 'uRes'),
+                    uTime: gl.getUniformLocation(program, 'uTime'),
+                    uPointer: gl.getUniformLocation(program, 'uPointer'),
+                    uScroll: gl.getUniformLocation(program, 'uScroll')
+                };
+            }
+            else {
+                gl = null;
+            }
+        }
+    }
+    let w = 0, h = 0;
+    const size = () => {
+        if (!canvas || !gl)
+            return;
+        const dpr = Math.min(1.25, window.devicePixelRatio || 1);
+        w = Math.round(window.innerWidth * dpr);
+        h = Math.round(window.innerHeight * dpr);
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        if (uni.uRes)
+            gl.uniform2f(uni.uRes, w, h);
+    };
+    size();
+    window.addEventListener('resize', size, { passive: true });
+    const target = { x: 0, y: 0 };
+    const pointer = { x: 0, y: 0 };
+    window.addEventListener('pointermove', (e) => {
+        target.x = (e.clientX / window.innerWidth - 0.5) * 2;
+        target.y = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+    let raf = 0;
+    let running = true;
+    const start = performance.now();
+    const paint = (now) => {
+        pointer.x += (target.x - pointer.x) * 0.05;
+        pointer.y += (target.y - pointer.y) * 0.05;
+        if (gl && program) {
+            gl.uniform1f(uni.uTime, (now - start) / 1000);
+            gl.uniform2f(uni.uPointer, pointer.x, pointer.y);
+            gl.uniform1f(uni.uScroll, window.scrollY * 0.01);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+        for (let i = 0; i < layers.length; i++) {
+            const el = layers[i];
+            const d = Number(el.dataset.depth || 4);
+            el.style.transform = 'translate3d(' + (pointer.x * d * 0.5).toFixed(2) + 'px,' + (pointer.y * d * 0.5).toFixed(2) + 'px,0)';
+        }
+        const y = window.scrollY;
+        if (inner) {
+            const p = Math.min(1, Math.max(0, y / window.innerHeight));
+            inner.style.opacity = Math.max(0, 1 - p * 1.2).toFixed(3);
+            inner.style.transform = 'translate3d(0,' + (p * 90).toFixed(1) + 'px,0) scale(' + (1 - p * 0.05).toFixed(3) + ')';
+        }
+        if (shelf) {
+            const r = shelf.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) {
+                const p = Math.min(1, Math.max(0, 1 - r.top / window.innerHeight));
+                shelf.style.transform = 'translate3d(0,' + ((1 - p) * 14).toFixed(1) + 'px,0) scale(' + (0.985 + p * 0.015).toFixed(3) + ')';
+            }
+        }
+        if (running)
+            raf = requestAnimationFrame(paint);
+    };
+    if (reduce) {
+        paint(performance.now());
+        running = false;
+        return;
+    }
+    raf = requestAnimationFrame(paint);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            running = false;
+            cancelAnimationFrame(raf);
+        }
+        else if (!running) {
+            running = true;
+            raf = requestAnimationFrame(paint);
+        }
+    });
+}
+startScene();
+
 </script>
 </body>
 </html>
